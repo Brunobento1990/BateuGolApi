@@ -428,3 +428,6 @@ FodyWeavers.xsd
 *.msm
 *.msp
 .idea
+
+# Development settings files
+**/appSettings.Development.json
