@@ -429,5 +429,4 @@ FodyWeavers.xsd
 *.msp
 .idea
 
-# Development settings files
-**/appSettings.Development.json
+**/appsettings.Development.json
