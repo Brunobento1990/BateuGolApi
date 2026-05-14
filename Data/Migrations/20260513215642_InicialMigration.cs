@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Data.Migrations
 {
     /// <inheritdoc />
-    public partial class Inicial : Migration
+    public partial class InicialMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -21,6 +21,7 @@ namespace Data.Migrations
                     Descricao = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     IdExterno = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
                     UrlFoto = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    Ativo = table.Column<bool>(type: "boolean", nullable: false),
                     DataDeCadastro = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     DataDeAtualizacao = table.Column<DateTime>(type: "timestamp without time zone", nullable: true)
                 },
@@ -112,11 +113,11 @@ namespace Data.Migrations
 
             migrationBuilder.InsertData(
                 table: "Campeonatos",
-                columns: new[] { "Id", "DataDeAtualizacao", "DataDeCadastro", "Descricao", "IdExterno", "UrlFoto" },
+                columns: new[] { "Id", "Ativo", "DataDeAtualizacao", "DataDeCadastro", "Descricao", "IdExterno", "UrlFoto" },
                 values: new object[,]
                 {
-                    { new Guid("dad52469-fc52-45de-8184-0b0a92895572"), null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Campeonato brasileiro", "1260611", null },
-                    { new Guid("f9cc9e4e-a118-4606-a23e-a84347e85b92"), null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Copa do brasil", "1260615", null }
+                    { new Guid("dad52469-fc52-45de-8184-0b0a92895572"), true, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Campeonato brasileiro", "1260611", null },
+                    { new Guid("f9cc9e4e-a118-4606-a23e-a84347e85b92"), true, null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Copa do brasil", "1260615", null }
                 });
 
             migrationBuilder.InsertData(
@@ -127,6 +128,11 @@ namespace Data.Migrations
                     { new Guid("2de55a83-eec9-446e-a551-9d9b6987b2d6"), null, (short)2026, true, new Guid("f9cc9e4e-a118-4606-a23e-a84347e85b92"), null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "2026" },
                     { new Guid("727a97b0-2aa4-4a51-b24c-b03f646213f8"), null, (short)2026, true, new Guid("dad52469-fc52-45de-8184-0b0a92895572"), null, new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "2026" }
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Campeonatos_Ativo",
+                table: "Campeonatos",
+                column: "Ativo");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Campeonatos_IdExterno",

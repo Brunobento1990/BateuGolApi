@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260512221529_Inicial")]
-    partial class Inicial
+    [Migration("20260513215642_InicialMigration")]
+    partial class InicialMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -30,6 +30,9 @@ namespace Data.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
 
                     b.Property<DateTime?>("DataDeAtualizacao")
                         .HasColumnType("timestamp without time zone");
@@ -52,6 +55,8 @@ namespace Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Ativo");
+
                     b.HasIndex("IdExterno")
                         .IsUnique();
 
@@ -61,6 +66,7 @@ namespace Data.Migrations
                         new
                         {
                             Id = new Guid("dad52469-fc52-45de-8184-0b0a92895572"),
+                            Ativo = true,
                             DataDeCadastro = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Descricao = "Campeonato brasileiro",
                             IdExterno = "1260611"
@@ -68,6 +74,7 @@ namespace Data.Migrations
                         new
                         {
                             Id = new Guid("f9cc9e4e-a118-4606-a23e-a84347e85b92"),
+                            Ativo = true,
                             DataDeCadastro = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Descricao = "Copa do brasil",
                             IdExterno = "1260615"

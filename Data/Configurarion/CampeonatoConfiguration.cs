@@ -18,6 +18,7 @@ internal class CampeonatoConfiguration : BaseEntityConfiguration<Campeonato>
             .HasMaxLength(CampeonatoConfigurationMaxLength.UrlFoto);
 
         builder.HasIndex(x => x.IdExterno).IsUnique();
+        builder.HasIndex(x => x.Ativo);
 
         base.Configure(builder);
     }

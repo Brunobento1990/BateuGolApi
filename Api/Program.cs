@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+using Api.Configurations;
 using Api.Controller;
 using Application;
 using Data;
@@ -7,11 +9,20 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddInfrastructure(builder.Configuration).AddInjecaoDbContext(builder.Configuration).AddServices();
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+});
+
+builder.Services
+    .InjectCors(builder.Configuration)
+    .AddInfrastructure(builder.Configuration).AddInjecaoDbContext(builder.Configuration).AddServices();
 
 var app = builder.Build();
 
 app.MaperControllerHome();
+
+app.UseCors("base");
 
 _ = Task.Run(async () =>
 {

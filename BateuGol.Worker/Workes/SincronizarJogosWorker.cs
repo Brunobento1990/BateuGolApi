@@ -32,6 +32,9 @@ public class SincronizarJogosWorker : BackgroundService
                     await Delay(stoppingToken);
                     continue;
                 }
+                
+                //Para garantis que os times já foram sincronizados
+                await Task.Delay(20000, stoppingToken);
 
                 await using var scope = _serviceProvider.CreateAsyncScope();
 
